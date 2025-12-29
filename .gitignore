@@ -17,3 +17,4 @@ components.d.ts
 
 serivce/Nest/dist
 serivce/Nest/node_modules
+.ace-tool/

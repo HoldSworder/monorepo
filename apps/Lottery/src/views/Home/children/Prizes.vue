@@ -22,9 +22,6 @@
 
     <div class="bg w-65vw rounded-20px h-100%">
       <div class="grid h-100%"
-           :class="[
-             configStore.current.jackpot.length === 10 ? 'cs10-box' : ''
-           ]"
            :style="{
              'grid-template-columns': `repeat(${configStore.listRow}, minmax(0, 1fr))`
            }">
@@ -33,8 +30,7 @@
              class="flexD">
           <div class="card flexD"
                :class="{
-                 'onlyone': configStore.current.jackpot.length === 1,
-                 'cs10': configStore.current.jackpot.length === 10 || configStore.current.jackpot.length === 4 || configStore.current.jackpot.length === 2,
+                 'onlyone': configStore.current.jackpot.length === 1
                }">
             <span class="c-#fff799 text-30px ">{{ item }}</span>
           </div>
@@ -77,18 +73,5 @@ const numberArr = computed(() => {
   span {
     font-size: 90px;
   }
-}
-
-.cs10 {
-  width: 230px;
-  height: 230px;
-  span {
-    font-size: 45px;
-  }
-}
-
-.cs10-box {
-  padding: 100px 0;
-  box-sizing: border-box;
 }
 </style>

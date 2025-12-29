@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 
-const whConfig = [
+const prizeConfig = [
   {
     name: '幸运初启',
     prizesLength: 50,
@@ -38,46 +38,7 @@ const whConfig = [
   }
 ]
 
-const csConfig = [
-  {
-    name: '幸运初启',
-    prizesLength: 10,
-    prizesName: '小太阳取暖器',
-    imgPath: '1.jpg',
-    jackpot: []
-  },
-  {
-    name: '惊喜连连',
-    prizesLength: 10,
-    prizesName: '小米除螨仪',
-    imgPath: '2.jpg',
-    jackpot: []
-  },
-  {
-    name: '终极大奖',
-    prizesLength: 4,
-    prizesName: '100元现金大奖',
-    imgPath: 'cs_100.png',
-    jackpot: []
-  },
-  {
-    name: '终极大奖',
-    prizesLength: 2,
-    prizesName: '200元现金大奖',
-    imgPath: 'cs_200.png',
-    jackpot: []
-  },
-  {
-    name: '终极大奖',
-    prizesLength: 1,
-    prizesName: '1000元现金大奖',
-    imgPath: 'cs_1000.png',
-    jackpot: []
-  }
-]
-
 interface ConfigState {
-  city: 'wh' | 'cs'
   showPrizes: boolean
   startScroll: boolean
   step: number
@@ -87,30 +48,27 @@ export const useConfig = defineStore({
   id: 'Config',
   state(): ConfigState {
     return {
-      city: 'wh',
       showPrizes: false,
       startScroll: false,
       step: 0,
     }
   },
   getters: {
-    config(state): any {
-      return this.city === 'wh' ? whConfig : csConfig
+    config(): any {
+      return prizeConfig
     },
-    current(state): any {
+    current(): any {
       return this.config[this.step]
     },
-    listRow(state: ConfigState): number {
-      if (this.current.prizesLength === 4 || this.current.prizesLength === 2) return 2
-      else if (this.current.prizesLength === 1) return 1
-      else if (this.current.prizesLength === 10) return 5
-      else return 10
+    listRow(): number {
+      if (this.current.prizesLength === 1) return 1
+      return 10
     },
-    allPrizes(state: ConfigState): number { // 总奖励数目
+    allPrizes(): number {
       return this.config.reduce((pre: number, cur: any) => pre + cur.prizesLength, 0)
     },
-    totalPeople(state): number {  // 总人数
-      return this.city === 'wh' ? 780 : 90
+    totalPeople(): number {
+      return 780
     }
   },
   actions: {

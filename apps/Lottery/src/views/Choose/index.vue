@@ -9,26 +9,16 @@
   <div class="flexD h-100vh">
     <el-button type="primary"
                class="w-200px! h-200px! text-30px!"
-               @click="goWh">武汉</el-button>
-    <el-button class="w-200px! h-200px! text-30px!"
-               type="warning"
-               @click="goCs">长沙</el-button>
+               @click="goHome">进入抽奖</el-button>
   </div>
 </template>
 
 <script lang='ts' setup>
 import { useRouter } from 'vue-router'
-import { useConfig } from '@/store/config'
 
 const router = useRouter()
 
-function goWh() {
-  useConfig().city = 'wh'
-  router.push('/home')
-}
-
-function goCs() {
-  useConfig().city = 'cs'
+function goHome() {
   router.push('/home')
 }
 </script>
