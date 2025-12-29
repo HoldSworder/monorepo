@@ -1,0 +1,19 @@
+{
+  "name": "@constq/qzr-utils",
+  "version": "1.2.6",
+  "description": "",
+  "private": false,
+  "type": "module",
+  "main": "dist/index.js",
+  "browser": "dist",
+  "scripts": {
+    "build": "rollup -c"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [],
+  "author": "邱卓然 <z5021996@vip.qq.com>",
+  "license": "ISC",
+  "repository": "git@github.com:qzr-cli/qzr-utils.git"
+}

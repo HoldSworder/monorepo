@@ -1,0 +1,8 @@
+{
+  "name": "@config/tsconfig",
+  "version": "1.0.0",
+  "description": "共享tsconfig配置",
+  "main": "tsconfig.json",
+  "author": "Qzr",
+  "license": "ISC"
+}

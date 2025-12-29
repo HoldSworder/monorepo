@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="//fp.yangcong345.com/middle/study-experience/favicon.ico" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"/>
+    <title>洋葱学园</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+
+    <script src="//fp.yangcong345.com/web-track-1.1.0/webTrack.js" crossorigin></script>
+    <script src="//fp.yangcong345.com/fe-monitor-1.2.8/monitor.js" crossorigin></script>
+    <script>
+      OnionWebMonitor.run({
+          appKey: 'kefu-web',  // 如 'study-app',
+          env: location.host === '7to12.yangcong345.com' ? 'prod' : 'dev' // dev | prod
+      })
+  </script>
+  </body>
+</html>

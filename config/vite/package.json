@@ -1,0 +1,12 @@
+{
+  "name": "@config/vite",
+  "private": true,
+  "version": "1.0.0",
+  "description": "vite通用配置",
+  "main": "src/index.ts",
+  "author": "Qzr",
+  "license": "ISC",
+  "dependencies": {
+    "@config/tsconfig": "workspace:^"
+  }
+}

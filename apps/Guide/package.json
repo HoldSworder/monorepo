@@ -1,0 +1,14 @@
+{
+  "name": "guide",
+  "version": "0.0.0",
+  "license": "ISC",
+  "scripts": {
+    "dev": "vite --mode dev",
+    "dev:force": "vite --mode dev --force",
+    "build": "vite build --mode master",
+    "serve": "vite preview --mode prod"
+  },
+  "dependencies": {
+    "@constq/qzr-utils": "workspace:^"
+  }
+}

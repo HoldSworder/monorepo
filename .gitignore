@@ -1,0 +1,19 @@
+# turbo
+.turbo
+
+# build
+build
+dist
+dist-ssr
+kefu-web-pc
+
+# dependencies
+node_modules
+.vscode
+.DS_Store
+*.local
+auto-imports.d.ts
+components.d.ts
+
+serivce/Nest/dist
+serivce/Nest/node_modules

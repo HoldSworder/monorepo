@@ -1,0 +1,131 @@
+import qinglong from '@/assets/logo/docker/qinglong.png'
+import iyuu from '@/assets/logo/docker/iyuu.png'
+import jellyfin from '@/assets/logo/often/jellyfin.png'
+import komga from '@/assets/logo/docker/komga.png'
+
+const index = [{
+  name: 'Jellyfin',
+  url: 'https://router.qzran.cn:8001/web/index.html',
+  img: jellyfin,
+  desc: '一个自由软件媒体系统，控制媒体管理和流媒体'
+}, {
+  name: '自动签到',
+  url: 'https://router.qzran.cn:8039/',
+  alias: 'qiandao',
+  desc: '自定义自动签到框架'
+}, {
+  name: 'QBittorrent',
+  url: 'https://router.qzran.cn:8002/',
+  alias: 'qbittorrent',
+  desc: '下载平台'
+}, {
+  name: 'TinyMediaManager',
+  url: 'https://router.qzran.cn:8004/',
+  alias: 'tinyMediaManager',
+  desc: '刮削app'
+}, {
+  name: 'Calibre',
+  url: 'https://router.qzran.cn:8007/',
+  alias: 'calibre',
+  desc: '图书管理'
+}, {
+  name: 'Iyuu',
+  url: 'https://router.qzran.cn:8008/',
+  alias: 'music',
+  desc: '一键辅种',
+  img: iyuu
+}, {
+  name: 'Xteve',
+  url: 'https://router.qzran.cn:8010/',
+  alias: 'xteve',
+  desc: '电视直播服务'
+}, {
+  name: 'Chevereto',
+  url: 'https://router.qzran.cn:8011/',
+  alias: 'chevereto',
+  desc: '图床'
+}, {
+  name: 'Gohttpserver',
+  url: 'https://router.qzran.cn:8012/',
+  alias: 'yunpan',
+  desc: '简易云盘'
+}, {
+  name: 'Chrome',
+  url: 'https://router.qzran.cn:8013/vnc.html',
+  alias: 'chrome',
+  desc: 'chrome浏览器'
+}, {
+  name: 'Homeassistant',
+  url: 'https://router.qzran.cn:8018/',
+  alias: 'homeassistant',
+  desc: '智能家居中枢'
+}, {
+  name: '京东签到v3',
+  url: 'https://router.qzran.cn:8021/',
+  alias: 'jd',
+  desc: '京东自动签到v3'
+}, {
+  name: 'Navidrome',
+  url: 'https://router.qzran.cn:8028/',
+  alias: 'airsonic',
+  desc: '音乐播放器'
+}, {
+  name: 'Baidupcs',
+  url: 'https://router.qzran.cn:8023/',
+  alias: 'baiduyun',
+  desc: '百度网盘下载器'
+}, {
+  name: 'CloudDrive',
+  url: 'https://router.qzran.cn:8024/',
+  alias: 'cloudDrive',
+  desc: '云盘挂载器（115、阿里）'
+}, {
+  name: '青龙面板',
+  url: 'https://router.qzran.cn:8025/',
+  alias: 'music',
+  desc: '各种脚本运行平台，包含京东签到',
+  img: qinglong
+}, {
+  name: 'Chesesubfinder',
+  url: 'https://router.qzran.cn:8029/',
+  alias: 'chesesubfinder',
+  desc: '自动下载中文字幕'
+}, {
+  name: 'Nas-Tool',
+  url: 'https://router.qzran.cn:8030/',
+  alias: 'nas-tool',
+  desc: 'nas影音一站式服务'
+}, {
+  name: 'Jackett',
+  url: 'https://router.qzran.cn:8031/',
+  alias: 'jackett',
+  desc: '种子索引服务'
+}, {
+  name: 'Hlink',
+  url: 'https://router.qzran.cn:8033/',
+  alias: 'hlink',
+  desc: '硬链接服务'
+}, {
+  name: 'Ddns-Go',
+  url: 'https://router.qzran.cn:8038/',
+  alias: 'ddns-go',
+  desc: 'ddns服务'
+}, {
+  name: 'Audiobookshelf',
+  url: 'https://router.qzran.cn:8040/',
+  alias: 'audiobookshelf',
+  desc: '有声书管理平台'
+}, {
+  name: 'Portainer',
+  url: 'https://router.qzran.cn:8041/',
+  alias: 'portainer',
+  desc: 'Docker管理平台'
+}, {
+  name: 'Komga',
+  url: 'https://router.qzran.cn:8042/',
+  alias: 'Komga',
+  desc: '漫画阅读器',
+  img: komga
+}]
+
+export default index

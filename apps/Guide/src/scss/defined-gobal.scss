@@ -1,0 +1,483 @@
+@mixin before {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  display: block;
+  content: "";
+  width: 2px;
+  background: #1282e3;
+}
+
+@mixin wrapper {
+  position: relative;
+  margin-bottom: 10px;
+  font-size: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+@media screen and (max-width: 768px) {
+  .g-dialog {
+    width: 90% !important;
+  }
+  div.el-form-item {
+    display: block;
+  }
+  .el-form-item__label {
+    width: auto !important;
+  }
+  label.g-right {
+    margin-top: 20px;
+  }
+  .el-cascader-panel {
+    max-width: 320px;
+    overflow: auto;
+  }
+}
+
+.mobile {
+  .g-item,
+  .g-pic {
+    display: block;
+  }
+}
+
+.g-item button {
+  margin-left: 10px;
+}
+
+.g-card {
+  .el-card__body {
+    padding-top: 0;
+  }
+  .g-card__header {
+    position: relative;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 18px;
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+    &::before {
+      @include before;
+      height: 18px;
+    }
+  }
+}
+
+.g-margin-20 {
+  // margin: 20px;
+}
+
+.g-margin-t-20 {
+  margin-top: 20px;
+}
+
+.g-margin-b-20 {
+  margin-bottom: 20px;
+}
+
+.g-margin-r-10 {
+  margin-right: 10px;
+}
+
+.g-margin-rb-10 {
+  margin: 0 10px 10px 0;
+}
+
+.g-pad-20 {
+  padding: 20px;
+}
+
+.g-pad-b-20 {
+  padding-bottom: 20px;
+}
+
+.g-pad-b-10 {
+  padding-bottom: 10px;
+}
+
+.g-pad-t-0 {
+  padding-top: 0;
+}
+
+.g-mh-100 {
+  min-height: 100%;
+}
+
+.g-set-button {
+  float: right;
+  margin-right: 0 !important;
+
+  > .el-form-item__content > div {
+    display: inline-block;
+  }
+}
+
+//表格非操作栏上的td有点击事件样式处理
+.g-text-btn {
+  color: #409eff;
+  cursor: pointer;
+  padding: 10px 0;
+
+  &:hover {
+    color: #a0cfff;
+  }
+}
+
+.g-table-box {
+  .el-table {
+    margin-bottom: 10px;
+  }
+}
+
+.g-pagination-box {
+  justify-content: flex-end;
+  padding: 0 !important;
+}
+
+.g-card-list {
+  margin-bottom: 10px;
+
+  .el-card__header {
+    padding: 10px;
+    text-align: center;
+  }
+  .el-card__body {
+    padding: 10px;
+  }
+  &.g-no-card {
+    border: 0;
+    .el-card__header {
+      display: none;
+    }
+    .el-card__body {
+      padding: 0;
+    }
+  }
+}
+
+.g-tabs-box {
+  .el-tabs--border-card {
+    .el-tabs__content {
+      padding: 0;
+    }
+  }
+}
+
+.g-grid-content {
+  width: 100%;
+  height: 160px;
+  border-radius: 2px;
+  padding: 20px;
+  margin-bottom: 10px;
+
+  &.topRight {
+    background-image: linear-gradient(225deg, #3b7cd5 0%, #02d2ff 75%);
+  }
+
+  &.bottomRight {
+    background-image: linear-gradient(315deg, #3b7cd5 0%, #02d2ff 75%);
+  }
+
+  &.bottomLeft {
+    background-image: linear-gradient(45deg, #3b7cd5 0%, #02d2ff 75%);
+  }
+
+  &.topLeft {
+    background-image: linear-gradient(135deg, #3b7cd5 0%, #02d2ff 75%);
+  }
+
+  &.center {
+    background-image: radial-gradient(
+      circle at center,
+      #3b7cd5 0%,
+      #02d2ff 75%
+    );
+  }
+
+  .titleName {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    height: 20px;
+  }
+
+  .titleNum {
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    height: 100px;
+    line-height: 100px;
+  }
+}
+
+.g-list-box {
+  border-left: 1px solid #fff;
+  border-top: 1px solid #fff;
+  background-color: #409eff;
+  color: #fff;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
+
+  > div {
+    flex: auto;
+    padding: 10px;
+    border-right: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+  }
+  .title-name {
+    font-size: 18px;
+  }
+  .text-name {
+    font-weight: bold;
+    font-size: 22px;
+  }
+}
+
+.g-right {
+  float: right;
+}
+
+.g-left {
+  float: left;
+}
+
+.g-wrapper {
+  @include wrapper;
+  padding: 10px;
+  &::before {
+    @include before;
+    height: 16px;
+  }
+}
+
+.g-wrapper-no {
+  @include wrapper;
+  padding: 0 10px 10px;
+  &::before {
+    @include before;
+    height: 16px;
+    top: 2px;
+  }
+}
+
+.g-wrapper-btn {
+  float: right;
+  margin-top: -42px;
+  position: relative;
+  z-index: 1;
+}
+
+.g-width-all {
+  .el-input-number {
+    width: 100% !important;
+  }
+  .el-input {
+    width: 100% !important;
+  }
+}
+
+.g-dialog.el-dialog {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100%;
+  .el-dialog__body {
+    padding: 0;
+    height: calc(100% - 105px);
+  }
+}
+
+.g-dialog-card {
+  min-width: 1200px !important;
+}
+
+.g-layat-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  width: 40px;
+  cursor: pointer;
+  font-size: 20px;
+
+  &:hover {
+    background: #f6f6f6;
+  }
+}
+//重写弹框样式---公告  pc or phone
+.re-dialog.el-dialog {
+  width: 800px;
+  height: 550px;
+  background: url("../assets/ReDialog/dialog_bg.png") no-repeat 0 0;
+  background-size: 100% 100%;
+  box-shadow: none;
+
+  .el-dialog__header {
+    display: none;
+  }
+
+  .re-dialog-title {
+    margin-top: 45px;
+    padding-left: 30px;
+    height: 58px;
+    font-size: 46px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .re-dialog-btn {
+    margin: -92px auto 0;
+    width: 232px;
+    height: 46px;
+    line-height: 46px;
+    background: url("../assets/ReDialog/dialog_btn.png") no-repeat 0 0;
+    background-size: 100% 100%;
+    color: #fff;
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .re-dialog-box {
+    position: relative;
+    width: 686px;
+    height: 260px;
+    background-color: #ededed;
+    border-radius: 16px;
+    margin: 100px auto;
+    padding: 30px 30px 20px;
+
+    .re-dialog-tag {
+      position: absolute;
+      top: -21px;
+      left: 25px;
+      padding-left: 41px;
+      width: 360px;
+      height: 42px;
+      line-height: 44px;
+      background: url("../assets/ReDialog/dialog_tag.png") no-repeat 0 0;
+      background-size: 100% 100%;
+      color: #fff;
+      font-size: 26px;
+
+      i {
+        position: absolute;
+        top: 8px;
+        left: 10px;
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        background: url("../assets/ReDialog/dialog_time.png") no-repeat 0 0;
+        background-size: 100% 100%;
+      }
+    }
+    .re-dialog-content {
+      width: 626px;
+      height: 210px;
+      background: transparent;
+      .w-e-text-container {
+        background: transparent;
+        [data-slate-editor] {
+          padding: 0;
+        }
+      }
+    }
+  }
+}
+
+.re-dialog-phone.el-dialog {
+  width: 300px;
+  height: 416px;
+  background: url("../assets/ReDialog/dialog_bg_p.png") no-repeat 0 0;
+  background-size: 100% 100%;
+  box-shadow: none;
+
+  .el-dialog__header {
+    display: none;
+  }
+
+  .re-dialog-title {
+    margin-top: 24px;
+    padding-left: 8px;
+    width: 150px;
+    height: 65px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .re-dialog-btn {
+    margin: -40px auto 0;
+    width: 134px;
+    height: 28px;
+    line-height: 28px;
+    background: url("../assets/ReDialog/dialog_btn.png") no-repeat 0 0;
+    background-size: 100% 100%;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .re-dialog-box {
+    position: relative;
+    width: 252px;
+    height: 202px;
+    background-color: #ededed;
+    border-radius: 8px;
+    margin: 50px auto;
+    padding: 15px 6px 10px;
+
+    .re-dialog-tag {
+      position: absolute;
+      top: -10px;
+      left: 2px;
+      padding-left: 20px;
+      width: 170px;
+      height: 20px;
+      line-height: 20px;
+      background: url("../assets/ReDialog/dialog_tag.png") no-repeat 0 0;
+      background-size: 100% 100%;
+      color: #fff;
+      font-size: 12px;
+
+      i {
+        position: absolute;
+        top: 4px;
+        left: 5px;
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        background: url("../assets/ReDialog/dialog_time.png") no-repeat 0 0;
+        background-size: 100% 100%;
+      }
+    }
+    .re-dialog-content {
+      width: 240px;
+      height: 175px;
+      background: transparent;
+      .w-e-text-container {
+        background: transparent;
+        [data-slate-editor] {
+          padding: 0;
+        }
+      }
+    }
+  }
+}
+
+//el-select分组样式修改
+.g-select-group {
+  .el-select-group__title {
+    font-weight: bold;
+    font-size: 16px;
+    background-color: #a8abb2;
+    color: #fff;
+  }
+  .el-select-group__wrap::after {
+    display: none !important;
+  }
+  .el-select-group__wrap {
+    padding-bottom: 0 !important;
+  }
+}

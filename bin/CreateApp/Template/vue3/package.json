@@ -1,0 +1,20 @@
+{
+  "name": "kefu-course",
+  "version": "0.0.0",
+  "license": "ISC",
+  "scripts": {
+    "dev": "vite --mode dev",
+    "dev:mock": "vite --mode mock",
+    "dev:force": "vite --mode dev --force",
+    "dev:stage": "vite --mode stage",
+    "dev:master": "vite --mode master",
+    "build": "vite build --mode dev",
+    "build:test": "vite build --mode test",
+    "build:stage": "vite build --mode stage",
+    "build:master": "vite build --mode master",
+    "serve": "vite preview --mode prod"
+  },
+  "devDependencies": {
+    "@config/tsconfig": "workspace:^"
+  }
+}
