@@ -87,15 +87,19 @@ watch(() => configStore.startScroll, newV => {
 })
 
 
-const count = ref<string[]>(Array(10).fill(''))
+function getRandomNames(): string[] {
+  return Array.from({ length: 10 }, () => {
+    const randomIndex = Math.round(Math.random() * (namesData.names.length - 1))
+    return namesData.names[randomIndex]
+  })
+}
+
+const count = ref<string[]>(getRandomNames())
 let intervaler: ReturnType<typeof setInterval> | null
 
 onMounted(() => {
   intervaler = setInterval(() => {
-    count.value.forEach((_, index) => {
-      const randomIndex = Math.round(Math.random() * (namesData.names.length - 1))
-      count.value[index] = namesData.names[randomIndex]
-    })
+    count.value = getRandomNames()
   }, 1000)
 })
 
