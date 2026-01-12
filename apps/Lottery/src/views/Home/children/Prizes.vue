@@ -10,8 +10,8 @@
     <div class="flex items-center justify-evenly flex-col bg w-25vw rounded-20px h-100%">
       <el-text class="text-40px! c-#eb2537! font-bold">{{ configStore.current.prizesName }}</el-text>
       <div class="overflow-hidden"
-           :class="isHorizontalImg ? 'w-550px' : 'w-400px'">
-        <img :class="isHorizontalImg ? 'w-550px' : 'w-400px'"
+           :class="isHorizontalImg ? 'w-90%' : 'w-70%'">
+        <img class="w-100%"
              :src="getssetImage(configStore.current.imgPath)">
       </div>
       <el-text class="text-40px! c-#040202!">
