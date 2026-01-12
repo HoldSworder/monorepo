@@ -10,7 +10,7 @@
  * @param {*} path
  */
 export function getssetImage(path:string) {
-  return new URL(`../assets/prize/${path}`, import.meta.url).href
+  return new URL(`../assets/2026/${path}`, import.meta.url).href
 }
 
 export function getAssetsImg(img: string) {

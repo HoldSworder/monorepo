@@ -1,39 +1,54 @@
 import { defineStore } from 'pinia'
+import namesData from '@/const/names.json'
 
 const prizeConfig = [
   {
     name: '幸运初启',
-    prizesLength: 50,
-    prizesName: '小太阳取暖器',
-    imgPath: '1.jpg',
+    prizesLength: 30,
+    prizesName: '迪卡侬双肩包&洋葱定制行李牌',
+    imgPath: 'round1.jpg',
     jackpot: []
   },
   {
     name: '惊喜连连',
+    prizesLength: 6,
+    prizesName: '222元现金券',
+    imgPath: 'round2.png',
+    jackpot: []
+  },
+  {
+    name: '三阳开泰',
     prizesLength: 50,
-    prizesName: '小米除螨仪',
-    imgPath: '2.jpg',
+    prizesName: '冬季温暖加热披肩',
+    imgPath: 'round3.jpg',
     jackpot: []
   },
   {
-    name: '终极大奖',
-    prizesLength: 1,
-    prizesName: '2000元现金大奖',
-    imgPath: 'wh_2000.jpg',
+    name: '鸿运当头',
+    prizesLength: 5,
+    prizesName: '666元现金券',
+    imgPath: 'round4.png',
     jackpot: []
   },
   {
-    name: '终极大奖',
-    prizesLength: 1,
-    prizesName: '3000元现金大奖',
-    imgPath: 'wh_3000.jpg',
+    name: '一马当先',
+    prizesLength: 5,
+    prizesName: '888元现金券',
+    imgPath: 'round5.png',
     jackpot: []
   },
   {
-    name: '终极大奖',
-    prizesLength: 1,
-    prizesName: '5000元现金大奖',
-    imgPath: 'wh_5000.jpg',
+    name: '六六大顺',
+    prizesLength: 2,
+    prizesName: '1111元现金券',
+    imgPath: 'round6.png',
+    jackpot: []
+  },
+  {
+    name: '吉星高照',
+    prizesLength: 2,
+    prizesName: '2026元现金券',
+    imgPath: 'round7.png',
     jackpot: []
   }
 ]
@@ -68,7 +83,7 @@ export const useConfig = defineStore({
       return this.config.reduce((pre: number, cur: any) => pre + cur.prizesLength, 0)
     },
     totalPeople(): number {
-      return 780
+      return namesData.names.length
     }
   },
   actions: {

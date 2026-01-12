@@ -7,7 +7,7 @@
 
 <template>
   <div class="lottery-container flex items-center justify-evenly flex-col h-100vh"
-       :style="{'background-image': `url(${getAssetsImg('wh_bg.jpg')})`}">
+       :style="{'background-image': `url(${getAssetsImg('2026/bg.png')})`}">
     <Transition name="slide-left"
                 appear
                 mode="out-in">

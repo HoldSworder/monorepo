@@ -18,7 +18,8 @@
            class="w-128px h-128px">
 
         <div class="w-128px h-128px card flexD">
-          <span class="c-#fff799 text-30px">{{ count[index] }}</span>
+          <span class="c-#fff799 name-text"
+                :style="{ fontSize: calcFontSize(count[index]) }">{{ count[index] }}</span>
         </div>
       </div>
     </div>
@@ -27,6 +28,7 @@
 
 <script lang='ts' setup>
 import { useConfig } from '@/store/config'
+import namesData from '@/const/names.json'
 
 const configStore = useConfig()
 
@@ -39,6 +41,16 @@ const stop = ref(false)
 
 const speed = ref(8)
 const speedList = [8, 10, 12]
+
+function calcFontSize(name: string): string {
+  const len = name.length
+  if (len <= 2) return '24px'
+  if (len <= 3) return '22px'
+  if (len <= 4) return '20px'
+  if (len <= 5) return '18px'
+  if (len <= 6) return '16px'
+  return '14px'
+}
 
 function scroll() {
   const topVal = parseInt(top.value)
@@ -75,13 +87,14 @@ watch(() => configStore.startScroll, newV => {
 })
 
 
-const count = ref<number[]>(Array(10).fill(0))
-let intervaler
+const count = ref<string[]>(Array(10).fill(''))
+let intervaler: ReturnType<typeof setInterval> | null
 
 onMounted(() => {
   intervaler = setInterval(() => {
-    count.value.forEach((item, index) => {
-      count.value[index] = Math.round(Math.random() * 600)
+    count.value.forEach((_, index) => {
+      const randomIndex = Math.round(Math.random() * (namesData.names.length - 1))
+      count.value[index] = namesData.names[randomIndex]
     })
   }, 1000)
 })

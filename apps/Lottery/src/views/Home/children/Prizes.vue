@@ -20,19 +20,16 @@
       </el-text>
     </div>
 
-    <div class="bg w-65vw rounded-20px h-100%">
-      <div class="grid h-100%"
-           :style="{
-             'grid-template-columns': `repeat(${configStore.listRow}, minmax(0, 1fr))`
-           }">
+    <div class="bg w-65vw rounded-20px h-100% flexD">
+      <div class="grid h-100% w-100% place-content-center"
+           :class="gridClass">
         <div v-for="(item, index) in configStore.current.jackpot"
              :key="index"
              class="flexD">
           <div class="card flexD"
-               :class="{
-                 'onlyone': configStore.current.jackpot.length === 1
-               }">
-            <span class="c-#fff799 text-30px ">{{ item }}</span>
+               :class="cardClass">
+            <span class="c-#fff799"
+                  :class="textClass">{{ item }}</span>
           </div>
         </div>
       </div>
@@ -41,18 +38,36 @@
 </template>
 
 <script lang='ts' setup>
-import { useNumber } from '@/store/number'
 import { useConfig } from '@/store/config'
 import { getssetImage } from '@/utils'
 
-const numberStore = useNumber()
 const configStore = useConfig()
 
+const prizeCount = computed(() => configStore.current.prizesLength)
 
-const numberArr = computed(() => {
-  return numberStore[configStore.current.arrKey]
+const gridClass = computed(() => {
+  const count = prizeCount.value
+  if (count <= 2) return 'grid-cols-2 gap-8'
+  if (count <= 6) return 'grid-cols-3 gap-6'
+  if (count <= 10) return 'grid-cols-5 gap-4'
+  return 'grid-cols-10 gap-2'
 })
 
+const cardClass = computed(() => {
+  const count = prizeCount.value
+  if (count <= 2) return 'card-xl'
+  if (count <= 6) return 'card-lg'
+  if (count <= 10) return 'card-md'
+  return 'card-sm'
+})
+
+const textClass = computed(() => {
+  const count = prizeCount.value
+  if (count <= 2) return 'text-48px'
+  if (count <= 6) return 'text-36px'
+  if (count <= 10) return 'text-28px'
+  return 'text-18px'
+})
 </script>
 
 <style scoped lang='scss'>
@@ -61,17 +76,27 @@ const numberArr = computed(() => {
 }
 
 .card {
-  width: 128px;
-  height: 128px;
   background-image: url('@/assets/card.png');
   background-size: cover;
 }
 
-.onlyone {
-  width: 450px;
-  height: 450px;
-  span {
-    font-size: 90px;
-  }
+.card-sm {
+  width: 128px;
+  height: 128px;
+}
+
+.card-md {
+  width: 180px;
+  height: 180px;
+}
+
+.card-lg {
+  width: 240px;
+  height: 240px;
+}
+
+.card-xl {
+  width: 320px;
+  height: 320px;
 }
 </style>
