@@ -9,8 +9,9 @@
   <div class="flex items-center justify-evenly h-80vh w-100%">
     <div class="flex items-center justify-evenly flex-col bg w-25vw rounded-20px h-100%">
       <el-text class="text-40px! c-#eb2537! font-bold">{{ configStore.current.prizesName }}</el-text>
-      <div class="w-400px overflow-hidden">
-        <img class="w-400px"
+      <div class="overflow-hidden"
+           :class="isHorizontalImg ? 'w-550px' : 'w-400px'">
+        <img :class="isHorizontalImg ? 'w-550px' : 'w-400px'"
              :src="getssetImage(configStore.current.imgPath)">
       </div>
       <el-text class="text-40px! c-#040202!">
@@ -44,6 +45,10 @@ import { getssetImage } from '@/utils'
 const configStore = useConfig()
 
 const prizeCount = computed(() => configStore.current.prizesLength)
+
+const isHorizontalImg = computed(() => {
+  return configStore.current.imgPath.endsWith('.png')
+})
 
 const gridClass = computed(() => {
   const count = prizeCount.value
