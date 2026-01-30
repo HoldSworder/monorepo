@@ -22,11 +22,12 @@
     </div>
 
     <div class="bg w-65vw rounded-20px h-100% flexD">
-      <div class="grid h-100% w-100% place-content-center"
-           :class="gridClass">
+      <div class="flex flex-wrap justify-center content-center h-100% w-100%"
+           :class="gapClass">
         <div v-for="(item, index) in configStore.current.jackpot"
              :key="index"
-             class="flexD">
+             class="flexD"
+             :class="itemMinWidthClass">
           <div class="card flexD"
                :class="cardClass">
             <span class="c-#fff799"
@@ -50,12 +51,32 @@ const isHorizontalImg = computed(() => {
   return configStore.current.imgPath.endsWith('.png')
 })
 
-const gridClass = computed(() => {
+/**
+ * 间距样式类
+ */
+const gapClass = computed(() => {
   const count = prizeCount.value
-  if (count <= 2) return 'grid-cols-2 gap-8'
-  if (count <= 6) return 'grid-cols-3 gap-6'
-  if (count <= 10) return 'grid-cols-5 gap-4'
-  return 'grid-cols-10 gap-2'
+  if (count <= 2) return 'gap-8'
+  if (count <= 6) return 'gap-6'
+  if (count <= 10) return 'gap-4'
+  return 'gap-2'
+})
+
+/**
+ * 卡片项最小宽度类
+ * 通过设置 min-width 控制每行卡片数量
+ * 同时让每行居中对齐
+ */
+const itemMinWidthClass = computed(() => {
+  const count = prizeCount.value
+  // 2人: 每项最小宽度 > 50%，确保每行最多2个
+  if (count <= 2) return 'min-w-[45%]'
+  // 3-6人: 每项最小宽度 > 33%，确保每行最多3个
+  if (count <= 6) return 'min-w-[30%]'
+  // 7-10人: 每项最小宽度 > 20%，确保每行最多5个
+  if (count <= 10) return 'min-w-[18%]'
+  // 10+人: 每项最小宽度 > 10%，确保每行最多10个
+  return 'min-w-[9%]'
 })
 
 const cardClass = computed(() => {
